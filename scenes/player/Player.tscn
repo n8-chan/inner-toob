@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://cplayer0001"]
+
+[ext_resource type="Script" path="res://scripts/player/Player.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://throwncan01" path="res://scenes/player/ThrownCan.tscn" id="2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_001"]
+radius = 12.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_001"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"paddle_left",
+"speed": 8.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"paddle_right",
+"speed": 8.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"paddle_both",
+"speed": 8.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 6
+script = ExtResource("1")
+can_scene = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_001")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_001")
+animation = &"idle"
+
+[node name="TubeVisual" type="Polygon2D" parent="."]
+color = Color(0.3, 0.6, 1.0, 1.0)
+polygon = PackedVector2Array(-12, -10, -8, -14, 0, -16, 8, -14, 12, -10, 14, 0, 12, 10, 8, 14, 0, 16, -8, 14, -12, 10, -14, 0)
